@@ -1,34 +1,53 @@
+import Image from "next/image";
+import { FaInstagram, FaFacebookF, FaLinkedinIn } from "react-icons/fa";
+import { images } from "@/assets";
+
 export default function Footer() {
   return (
-    <footer className="bg-gray-50 py-8 px-6 text-sm text-gray-600">
-      <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-6">
-        <div>
-          <h3 className="font-bold text-primary mb-2">edusav</h3>
-          <p>Platform terintegrasi untuk belajar, hiburan, dan hadiah.</p>
+    <footer className="max-w-1xl mx-auto px-12 py-10 text-sm text-gray-700">
+        <div className="w-full flex items-center justify-between px-4 py-4">
+
+        {/* LEFT */}
+        <div className="flex flex-col gap-4">
+          {/* Logo */}
+          <Image
+           src={images.heroEdusav}
+            width={130}
+            height={40}
+            alt="edusav logo"
+          />
+
+          <div>
+            <p className="font-semibold">Kantor Pusat - Menara Prima</p>
+            <p>Jl. Dr. Ide Anak Agung Gede Agung Blok 6.2</p>
+            <p>Kuningan Timur, Setiabudi</p>
+            <p>Jakarta Selatan 12950</p>
+          </div>
+
+          <p className="text-xs text-gray-500 mt-5">
+            © Copyright 2025 - PT Omarco Edusav Produk
+          </p>
         </div>
-        <div>
-          <h4 className="font-semibold mb-2">Produk</h4>
-          <ul>
-            <li>Edutainment</li>
-            <li>E-voucher</li>
-            <li>Template digital</li>
-            <li>Poin rewards</li>
-          </ul>
+
+        {/* RIGHT */}
+        <div className="flex flex-col justify-between items-start md:items-end gap-4">
+
+          {/* Contact */}
+          <div className="flex items-start gap-3">
+            <div>
+              <p className="font-semibold text-right md:text-left">Hubungi kami</p>
+              <p><span className="font-semibold">WhatsApp:</span> +62812 3456 7890</p>
+              <p><span className="font-semibold">Email:</span> kontak@edusav.com</p>
+            </div>
+          </div>
+
+          {/* Social Icons */}
+          <div className="flex gap-4 text-gray-700 text-lg mt-5">
+            <FaInstagram className="cursor-pointer hover:text-gray-900" />
+            <FaFacebookF className="cursor-pointer hover:text-gray-900" />
+            <FaLinkedinIn className="cursor-pointer hover:text-gray-900" />
+          </div>
         </div>
-        <div>
-          <h4 className="font-semibold mb-2">Bantuan</h4>
-          <ul>
-            <li>Syarat & Ketentuan</li>
-            <li>Kebijakan Privasi</li>
-          </ul>
-        </div>
-        <div>
-          <h4 className="font-semibold mb-2">Sosial Media</h4>
-          <p>@edusav_official</p>
-        </div>
-      </div>
-      <div className="text-center text-xs mt-6 border-t pt-4">
-        © 2025 PT Omarco Edusav Produk. All rights reserved.
       </div>
     </footer>
   );

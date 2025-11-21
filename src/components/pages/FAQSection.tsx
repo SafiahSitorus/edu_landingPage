@@ -3,7 +3,7 @@ import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/
 
 export default function FAQSection() {
   return (
-    <section className="py-12 px-6">
+    <section className="py-12 px-15  md:flex md:items-center md:justify-between gap-8">
       <h2 className="text-2xl font-semibold mb-4">Pertanyaan yang sering diajukan</h2>
       <Accordion type="single" collapsible className="w-full">
         <AccordionItem value="item-1">

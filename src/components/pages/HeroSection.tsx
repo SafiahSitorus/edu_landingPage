@@ -1,15 +1,16 @@
 import Image from "next/image";
 import { Button } from "@/components/ui";
 import { images } from "@/assets";
-import { Header } from "@/components/layout/Header"; // 👈 import Header ShadCN
+import { Header } from "@/components/layout/Header"; 
 
 export default function HeroSection() {
   return (
     <>
-      <Header /> {/* ✅ Header muncul di atas */}
+      <Header />
       
       <section className="relative flex flex-col md:flex-row items-center justify-between px-8 md:px-20 py-24 overflow-hidden">
         {/* SVG Background */}
+     
         <div className="absolute -top-10 -left-1 w-[1000px] h-[715px] -z-10">
           <Image
             src={images.logoEdusav}
@@ -23,7 +24,7 @@ export default function HeroSection() {
 
         {/* Kiri */}
         <div className="md:w-1/2 space-y-6 text-center md:text-left z-10">
-          <h1 className="text-3xl md:text-5xl font-bold leading-tight text-gray-800">
+          <h1 className="text-3xl md:text-5xl leading-tight text-gray-800 home-hero-title">
             Platform interaktif untuk <br />
             belajar, bertransaksi, dan meraih{" "}
             <span className="text-primary">hadiah</span>
