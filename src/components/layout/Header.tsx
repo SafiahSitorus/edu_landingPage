@@ -1,21 +1,28 @@
 "use client";
 
 import Image from "next/image";
-import { Button } from "@/components/ui";
 import { cn } from "@/lib/utils";
 import { images } from "@/assets";
 
-export function Header({ className }: { className?: string }) {
+type Language = "id" | "en";
+
+interface HeaderProps {
+  lang: Language;
+  setLang: (value: Language) => void;
+  className?: string;
+}
+
+export function Header({ lang, setLang, className }: HeaderProps) {
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 w-full z-50 bg-white/30 backdrop-blur-lg ",
+        "fixed top-0 left-0 w-full z-50 bg-white/30 backdrop-blur-lg",
         className
       )}
     >
-      {/* Gunakan flex + justify-between langsung pada container penuh */}
       <div className="w-full flex items-center justify-between px-4 md:px-10 py-4">
 
+        {/* --- LOGO (KIRI) --- */}
         <Image
           src={images.heroEdusav}
           alt="Edusav Logo"
@@ -24,35 +31,42 @@ export function Header({ className }: { className?: string }) {
           className="rounded-md"
         />
 
-        {/* Tombol translate */}
-        <div className="flex items-center gap-2 border border-gray-300 rounded-full px-3 py-1.5 bg-white/60 backdrop-blur-md shadow-sm">
-          {/* Indonesia */}
-          <button className="flex items-center gap-1 text-sm font-medium text-gray-700 hover:text-primary transition">
-            <Image
-              src={images.IDflag}
-              alt="Edusav Logo"
-              width={15}
-              height={15}
-              className="rounded-md"
-            />
-            ID
-          </button>
+        {/* --- MENU + LANGUAGE (KANAN) --- */}
+        <div className="flex items-center gap-6">
 
-          <span className="text-gray-400">|</span>
+          {/* Menu */}
+          <span className="text-gray-700 font-medium hover:text-primary transition cursor-pointer">
+            {lang === "id" ? "Layanan" : "Services"}
+          </span>
+          <span className="text-gray-700 font-medium hover:text-primary transition cursor-pointer">
+            FAQ
+          </span>
 
-          {/* English */}
-          <button className="flex items-center gap-1 text-sm font-medium text-gray-700 hover:text-primary transition">
-            <Image
-              src={images.ENflag}
-              alt="Edusav Logo"
-                width={15}
-              height={15}
-              className="rounded-md"
-            />
-            EN
-          </button>
+          {/* Language Switch */}
+          <div className="flex items-center gap-2 border border-gray-300 rounded-full px-3 py-1.5 bg-white/60 backdrop-blur-md shadow-sm">
+            <button
+              onClick={() => setLang("id")}
+              className={`flex items-center gap-1 text-sm font-medium transition ${
+                lang === "id" ? "text-primary font-semibold" : "text-gray-700 hover:text-primary"
+              }`}
+            >
+              <Image src={images.IDflag} alt="ID" width={15} height={15} />
+              ID
+            </button>
+
+            <span className="text-gray-400">|</span>
+
+            <button
+              onClick={() => setLang("en")}
+              className={`flex items-center gap-1 text-sm font-medium transition ${
+                lang === "en" ? "text-primary font-semibold" : "text-gray-700 hover:text-primary"
+              }`}
+            >
+              <Image src={images.ENflag} alt="EN" width={15} height={15} />
+              EN
+            </button>
+          </div>
         </div>
-
       </div>
     </header>
   );

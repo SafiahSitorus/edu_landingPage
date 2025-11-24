@@ -2,11 +2,21 @@ import Image from "next/image";
 import { Button } from "@/components/ui";
 import { images } from "@/assets";
 import { Header } from "@/components/layout/Header";
+import { HEROSECTION } from "@/utils/textContent";
 
-export default function HeroSection() {
+type Language = "id" | "en";
+interface HeroSectionProps {
+  lang: Language;
+  setLang: (value: Language) => void;
+}
+
+export default function HeroSection({ lang, setLang }: HeroSectionProps) {
   return (
     <>
-      <Header />
+      <Header 
+      lang={lang}
+      setLang={setLang}
+      />
 
       <section className="relative flex flex-col md:flex-row items-center justify-between px-6 md:px-20 py-20 md:py-28 overflow-hidden">
 

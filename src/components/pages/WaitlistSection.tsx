@@ -1,7 +1,7 @@
 import { images } from "@/assets";
 import Image from "next/image";
 
-export default function WaitlistSection() {
+export default function WaitlistSection({ lang }: { lang: "id" | "en" }) {
   return (
     <section className="
       relative overflow-hidden w-full 

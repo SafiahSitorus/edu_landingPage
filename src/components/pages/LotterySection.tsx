@@ -1,7 +1,7 @@
 import { images } from "@/assets";
 import Image from "next/image";
 
-export default function LotterySection() {
+export default function LotterySection({ lang }: { lang: "id" | "en" }) {
   return (
     <section className="px-6 md:px-16 py-12">
       <div

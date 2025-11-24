@@ -1,7 +1,7 @@
 import { images } from "@/assets";
 import Image from "next/image";
 
-export default function ContentSection() {
+export default function ContentSection({ lang }: { lang: "id" | "en" }) {
   return (
     <section className="py-12 px-4 md:px-20 mx-auto max-w-full">
       <h2 className="text-2xl font-semibold mb-6 text-left">

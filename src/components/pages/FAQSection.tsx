@@ -1,7 +1,7 @@
 "use client";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
 
-export default function FAQSection() {
+export default function FAQSection({ lang }: { lang: "id" | "en" }) {
   return (
     <section className="py-12 px-6 md:px-20">
       

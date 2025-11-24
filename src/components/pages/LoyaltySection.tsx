@@ -2,7 +2,7 @@ import React from "react";
 import { images } from "@/assets";
 import Image from "next/image";
 
-export default function Testimonials() {
+export default function Testimonials({ lang }: { lang: "id" | "en" }) {
   const testimonials = [
     {
       name: "Tutorial video",
