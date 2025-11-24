@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { images } from "@/assets";
+import { useEffect, useState } from "react";
 
 type Language = "id" | "en";
 
@@ -13,6 +14,38 @@ interface HeaderProps {
 }
 
 export function Header({ lang, setLang, className }: HeaderProps) {
+  const [activeSection, setActiveSection] = useState<"loyalty" | "faq" | null>(null);
+
+  // Smooth scroll function
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  // Optional: update active menu on scroll
+  useEffect(() => {
+    const handleScroll = () => {
+      const loyalty = document.getElementById("loyalty");
+      const faq = document.getElementById("faq");
+      const scrollPos = window.scrollY + 200; // offset for header height
+
+      if (loyalty && faq) {
+        if (scrollPos >= faq.offsetTop) {
+          setActiveSection("faq");
+        } else if (scrollPos >= loyalty.offsetTop) {
+          setActiveSection("loyalty");
+        } else {
+          setActiveSection(null);
+        }
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
     <header
       className={cn(
@@ -35,18 +68,29 @@ export function Header({ lang, setLang, className }: HeaderProps) {
         <div className="flex items-center gap-6">
 
           {/* Menu */}
-          <span className="text-gray-700 font-medium hover:text-primary transition cursor-pointer">
+          <span
+            onClick={() => scrollToSection("loyalty")}
+            className={`text-gray-700 font-medium cursor-pointer hover:text-primary transition ${
+              activeSection === "loyalty" ? "text-primary font-semibold" : ""
+            }`}
+          >
             {lang === "id" ? "Layanan" : "Services"}
           </span>
-          <span className="text-gray-700 font-medium hover:text-primary transition cursor-pointer">
+
+          <span
+            onClick={() => scrollToSection("faq")}
+            className={`text-gray-700 font-medium cursor-pointer hover:text-primary transition ${
+              activeSection === "faq" ? "text-primary font-semibold" : ""
+            }`}
+          >
             FAQ
           </span>
 
           {/* Language Switch */}
-          <div className="flex  items-center gap-2 border border-gray-300 rounded-full px-3 py-1.5 bg-white/60 backdrop-blur-md shadow-sm">
+          <div className="flex items-center gap-2 border border-gray-300 rounded-full px-3 py-1.5 bg-white/60 backdrop-blur-md shadow-sm">
             <button
               onClick={() => setLang("id")}
-              className={`flex  cursor-pointer items-center gap-1 text-sm font-medium transition ${
+              className={`flex cursor-pointer items-center gap-1 text-sm font-medium transition ${
                 lang === "id" ? "text-primary font-semibold" : "text-gray-700 hover:text-primary"
               }`}
             >
