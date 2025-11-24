@@ -1,16 +1,20 @@
 import { images } from "@/assets";
 import Image from "next/image";
+import { WAITLISTSECTION } from "@/utils/textContent";
 
 export default function WaitlistSection({ lang }: { lang: "id" | "en" }) {
+  const text = WAITLISTSECTION[lang];
+
   return (
-    <section className="
+    <section
+      className="
       relative overflow-hidden w-full 
       bg-[#E8F0FF] backdrop-blur-xl 
       py-16 md:py-24 
       h-[300px]
       flex flex-col items-center justify-center gap-10 px-4
-    ">
-
+    "
+    >
       {/* BACKGROUND KIRI ATAS */}
       <Image
         src={images.logoEdusav}
@@ -42,40 +46,41 @@ export default function WaitlistSection({ lang }: { lang: "id" | "en" }) {
       {/* TEXT UTAMA */}
       <div className="flex flex-col items-center text-center max-w-2xl relative z-10">
         <h2 className="text-2xl md:text-3xl font-semibold text-teal-700">
-          100 pertama beruntung
+          {text.title}
         </h2>
 
         <p className="text-gray-700 mt-3 text-sm md:text-base px-2">
-          Khusus untuk kamu <span className="font-semibold">100 pendaftar pertama</span> 
-          akan mendapatkan 50 poin yang bisa kamu tukarkan kupon undian 
-          dengan total hadiah senilai 100 juta. Masukkan email kamu untuk mengikuti program ini.
+          {text.description}
         </p>
       </div>
 
       {/* INPUT + BUTTON */}
-      <div className="
+      <div
+        className="
         flex flex-col sm:flex-row 
         items-center justify-center 
         gap-3 w-full max-w-md relative z-10
-      ">
+      "
+      >
         <input
           type="email"
-          placeholder="name@domain.com"
+          placeholder={text.placeholder}
           className="
             px-4 py-2 rounded-md border border-gray-300 
             w-full sm:w-64 
             focus:outline-none
           "
         />
-        <button className="
+        <button
+          className="
           bg-teal-600 hover:bg-teal-700 
           text-white px-6 py-2 rounded-md 
           w-full sm:w-auto
-        ">
-          Kirim
+        "
+        >
+          {text.button}
         </button>
       </div>
-
     </section>
   );
 }

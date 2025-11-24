@@ -11,6 +11,7 @@ interface HeroSectionProps {
 }
 
 export default function HeroSection({ lang, setLang }: HeroSectionProps) {
+  const Datalang = HEROSECTION[lang]
   return (
     <>
       <Header 
@@ -36,17 +37,17 @@ export default function HeroSection({ lang, setLang }: HeroSectionProps) {
         {/* LEFT CONTENT */}
         <div className="md:w-1/2 space-y-5 text-center md:text-left z-10 max-w-xl">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight text-gray-800">
-            Platform interaktif untuk <br />
-            belajar, bertransaksi, dan meraih{" "}
-            <span className="text-primary">hadiah</span>
+              {Datalang.heroTitle} <br />
+              {Datalang.heroTitle1}{" "}
+            <span className="text-primary">{Datalang.heroTitleHighlight}</span>
           </h1>
 
           <p className="text-gray-600 text-base sm:text-lg">
-            Setiap aktivitas kamu membawa lebih banyak manfaat.
+             {Datalang.heroSubtitle}
           </p>
 
           <Button className="bg-gradient-to-r from-[#00A79D] to-[#069B6C] text-white px-6 py-3 rounded-lg w-fit mx-auto md:mx-0 hover:from-[#09719b] hover:to-[#00A79D]">
-            Pelajari lebih lanjut
+            {Datalang.learnMore}
           </Button>
         </div>
 

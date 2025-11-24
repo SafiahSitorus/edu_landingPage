@@ -43,14 +43,14 @@ export function Header({ lang, setLang, className }: HeaderProps) {
           </span>
 
           {/* Language Switch */}
-          <div className="flex items-center gap-2 border border-gray-300 rounded-full px-3 py-1.5 bg-white/60 backdrop-blur-md shadow-sm">
+          <div className="flex  items-center gap-2 border border-gray-300 rounded-full px-3 py-1.5 bg-white/60 backdrop-blur-md shadow-sm">
             <button
               onClick={() => setLang("id")}
-              className={`flex items-center gap-1 text-sm font-medium transition ${
+              className={`flex  cursor-pointer items-center gap-1 text-sm font-medium transition ${
                 lang === "id" ? "text-primary font-semibold" : "text-gray-700 hover:text-primary"
               }`}
             >
-              <Image src={images.IDflag} alt="ID" width={15} height={15} />
+              <Image className="cursor-pointer" src={images.IDflag} alt="ID" width={15} height={15} />
               ID
             </button>
 
@@ -58,11 +58,11 @@ export function Header({ lang, setLang, className }: HeaderProps) {
 
             <button
               onClick={() => setLang("en")}
-              className={`flex items-center gap-1 text-sm font-medium transition ${
+              className={`flex cursor-pointer items-center gap-1 text-sm font-medium transition ${
                 lang === "en" ? "text-primary font-semibold" : "text-gray-700 hover:text-primary"
               }`}
             >
-              <Image src={images.ENflag} alt="EN" width={15} height={15} />
+              <Image className="cursor-pointer" src={images.ENflag} alt="EN" width={15} height={15} />
               EN
             </button>
           </div>
